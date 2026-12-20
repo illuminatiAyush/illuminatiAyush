@@ -147,8 +147,6 @@ def render(s):
   <rect width="845" height="64" rx="6" fill="url(#hd)"/>
   <rect y="58" width="845" height="6" fill="#0d1117"/>
   <rect x="0.5" y="0.5" width="844" height="299" rx="6" fill="none" stroke="#30363d"/>
-  <g transform="translate(40,24) scale(1.1)" fill="#e6edf3"><path d="M8 0a8 8 0 00-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.9-.2-3.8-.9-3.8-4.1 0-.9.3-1.6.8-2.2-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 014 0c1.5-1 2.2-.8 2.2-.8.5 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.2 0 3.2-2 3.9-3.8 4.1.3.3.6.8.6 1.6v2.4c0 .2.1.5.5.4A8 8 0 008 0z"/></g>
-  <text x="68" y="40" font-size="16" font-weight="600" fill="#e6edf3">GitHub Insights</text>
   <text x="805" y="40" font-size="12" fill="#7d8590" text-anchor="end">@{USER} · updated {s["updated"]}</text>
   <line x1="40" y1="64" x2="805" y2="64" stroke="#21262d"/>
   {dividers}
