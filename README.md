@@ -80,10 +80,6 @@ I'm currently deepening my expertise in **Backend Engineering**, **Data Structur
 
 <div align="center">
   <img width="845" src="./assets/insights.svg" alt="GitHub Insights dashboard - live stats, auto-updated daily" />
-  <br/>
-  <img width="700" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=illuminatiAyush&theme=github_dark" alt="Contribution activity - live" />
-  <br/>
-  <sub>dashboard auto-updates daily from live GitHub data (GitHub Actions) &#183; activity card is live</sub>
 </div>
 
 ---

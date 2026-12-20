@@ -107,7 +107,7 @@ LANG_COLORS = {"JavaScript": "#e3b341", "TypeScript": "#f0f6fc", "Python": "#8b9
                "C++": "#f0f6fc", "Shell": "#8b949e", "Dockerfile": "#484f58"}
 
 def render(s):
-    # Editorial minimal: near-black, white type, hairlines, one amber accent. No blue.
+    # Simple: just the numbers, GitHub dark theme. No cards, no extra UI.
     cells = [
         (s["stars"], "Stars earned"),
         (s["commits"], f"Commits in {s['year']}"),
@@ -119,58 +119,17 @@ def render(s):
     cell_svg = ""
     for i, (val, label) in enumerate(cells):
         x = 48 + (i % 3) * 260
-        y = 118 + (i // 3) * 88
+        y = 92 + (i // 3) * 84
         cell_svg += f'''
-  <text x="{x}" y="{y}" font-size="34" font-weight="650" fill="#f0f6fc" letter-spacing="-0.5">{val}</text>
-  <text x="{x}" y="{y+22}" font-size="11.5" fill="#8b949e">{label}</text>'''
-    dividers = "".join(
-        f'<line x1="{48+i*260-32}" y1="92" x2="{48+i*260-32}" y2="262" stroke="#21262d"/>'
-        for i in (1, 2))
-    frac = min(s["streak"] / max(s["longest"], 1), 1)
-    circ = 2 * 3.14159 * 46
-    bar, x = "", 48
-    for lang, pct in s["langs"]:
-        w = 749 * pct / 100
-        bar += f'<rect x="{x:.1f}" y="312" width="{max(w-2,3):.1f}" height="6" rx="3" fill="{LANG_COLORS.get(lang, "#8b949e")}"/>'
-        x += w
-    legend, lx = "", 48
-    for lang, pct in s["langs"]:
-        legend += (f'<circle cx="{lx+3.5}" cy="337" r="3.5" fill="{LANG_COLORS.get(lang, "#8b949e")}"/>'
-                   f'<text x="{lx+13}" y="341" font-size="11.5" fill="#c9d1d9">{lang} <tspan fill="#8b949e">{pct}%</tspan></text>')
-        lx += 30 + len(f"{lang} {pct}%") * 7.0
-    # contribution heatmap, last 52 weeks, amber scale
-    from datetime import date as _d, timedelta as _td
-    today = _d.today()
-    start = today - _td(days=today.weekday() + 1 + 51 * 7)  # Sunday, 52 weeks back
-    shades = ["#161b22", "#3a2f14", "#6b5416", "#a87f1f", "#e3b341"]
-    def shade(c):
-        return shades[0] if c == 0 else shades[1] if c <= 2 else shades[2] if c <= 5 else shades[3] if c <= 9 else shades[4]
-    heat, months, seen_month = "", "", set()
-    for w in range(52):
-        for dow in range(7):
-            d = start + _td(days=w * 7 + dow)
-            if d > today: continue
-            c = s["days"].get(d.isoformat(), 0)
-            heat += f'<rect x="{48 + w * 14.4:.1f}" y="{398 + dow * 14.4:.1f}" width="11" height="11" rx="2.5" fill="{shade(c)}"/>'
-            if d.day <= 7 and d.month not in seen_month:
-                seen_month.add(d.month)
-                months += f'<text x="{48 + w * 14.4:.1f}" y="390" font-size="10" fill="#6e7681">{d.strftime("%b")}</text>'
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="845" height="530" viewBox="0 0 845 530" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <rect width="845" height="530" rx="16" fill="#0a0a0a"/>
-  <rect x="0.5" y="0.5" width="844" height="529" rx="16" fill="none" stroke="#21262d"/>
-  <text x="48" y="52" font-size="17" font-weight="650" fill="#f0f6fc">GitHub Insights</text>
-  <text x="797" y="52" font-size="11.5" fill="#8b949e" text-anchor="end">@{USER} · updated {s["updated"]}</text>
-  <line x1="48" y1="72" x2="797" y2="72" stroke="#21262d"/>
-  {dividers}
+  <text x="{x}" y="{y}" font-size="34" font-weight="650" fill="#e6edf3" letter-spacing="-0.5">{val}</text>
+  <text x="{x}" y="{y+22}" font-size="11.5" fill="#7d8590">{label}</text>'''
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="845" height="240" viewBox="0 0 845 240" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="845" height="240" rx="6" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="844" height="239" rx="6" fill="none" stroke="#30363d"/>
+  <text x="48" y="44" font-size="15" font-weight="600" fill="#e6edf3">GitHub Insights</text>
+  <text x="797" y="44" font-size="11.5" fill="#7d8590" text-anchor="end">@{USER} · updated {s["updated"]}</text>
+  <line x1="48" y1="60" x2="797" y2="60" stroke="#21262d"/>
   {cell_svg}
-  <line x1="48" y1="286" x2="797" y2="286" stroke="#21262d"/>
-  <text x="48" y="304" font-size="11" letter-spacing="1.4" fill="#8b949e">MOST USED LANGUAGES</text>
-  {bar}
-  {legend}
-  <line x1="48" y1="362" x2="797" y2="362" stroke="#21262d"/>
-  {months}
-  {heat}
-  <text x="797" y="518" font-size="10" fill="#6e7681" text-anchor="end">Less to more · last 52 weeks</text>
 </svg>
 '''
 
