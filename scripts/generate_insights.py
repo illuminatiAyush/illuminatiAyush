@@ -118,13 +118,13 @@ def render(s):
     ]
     cell_svg = ""
     for i, (val, label) in enumerate(cells):
-        x = 48 + (i % 3) * 196
+        x = 48 + (i % 3) * 260
         y = 118 + (i // 3) * 88
         cell_svg += f'''
   <text x="{x}" y="{y}" font-size="34" font-weight="650" fill="#f0f6fc" letter-spacing="-0.5">{val}</text>
   <text x="{x}" y="{y+22}" font-size="11.5" fill="#8b949e">{label}</text>'''
     dividers = "".join(
-        f'<line x1="{48+i*196-24}" y1="92" x2="{48+i*196-24}" y2="262" stroke="#21262d"/>'
+        f'<line x1="{48+i*260-32}" y1="92" x2="{48+i*260-32}" y2="262" stroke="#21262d"/>'
         for i in (1, 2))
     frac = min(s["streak"] / max(s["longest"], 1), 1)
     circ = 2 * 3.14159 * 46
@@ -162,13 +162,7 @@ def render(s):
   <text x="797" y="52" font-size="11.5" fill="#8b949e" text-anchor="end">@{USER} · updated {s["updated"]}</text>
   <line x1="48" y1="72" x2="797" y2="72" stroke="#21262d"/>
   {dividers}
-  <line x1="612" y1="92" x2="612" y2="262" stroke="#21262d"/>
   {cell_svg}
-  <circle cx="705" cy="158" r="46" fill="none" stroke="#21262d" stroke-width="5"/>
-  <circle cx="705" cy="158" r="46" fill="none" stroke="#e3b341" stroke-width="5" stroke-linecap="round"
-          stroke-dasharray="{circ*frac:.1f} {circ:.1f}" transform="rotate(-90 705 158)"/>
-  <text x="705" y="168" font-size="32" font-weight="650" fill="#f0f6fc" text-anchor="middle">{s["streak"]}</text>
-  <text x="705" y="232" font-size="11.5" fill="#8b949e" text-anchor="middle">day streak · longest {s["longest"]}</text>
   <line x1="48" y1="286" x2="797" y2="286" stroke="#21262d"/>
   <text x="48" y="304" font-size="11" letter-spacing="1.4" fill="#8b949e">MOST USED LANGUAGES</text>
   {bar}
