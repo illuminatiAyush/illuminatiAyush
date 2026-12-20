@@ -79,7 +79,7 @@ I'm currently deepening my expertise in **Backend Engineering**, **Data Structur
 ## GitHub Insights
 
 <div align="center">
-  <img width="845" src="./assets/insights.svg?v=6" alt="GitHub Insights dashboard - live stats, auto-updated daily" />
+  <img width="845" src="./assets/insights-card.svg" alt="GitHub Insights dashboard - live stats, auto-updated daily" />
 </div>
 
 ---

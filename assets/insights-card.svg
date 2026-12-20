@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="845" height="300" viewBox="0 0 845 300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs><linearGradient id="hd" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#161b22"/><stop offset="1" stop-color="#0d1117"/>
+  </linearGradient></defs>
+  <rect width="845" height="300" rx="6" fill="#0d1117"/>
+  <rect width="845" height="64" rx="6" fill="url(#hd)"/>
+  <rect y="58" width="845" height="6" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="844" height="299" rx="6" fill="none" stroke="#30363d"/>
+  <text x="805" y="40" font-size="12" fill="#7d8590" text-anchor="end">@illuminatiAyush · updated 20 Dec 2026</text>
+  <line x1="40" y1="64" x2="805" y2="64" stroke="#21262d"/>
+  <line x1="267" y1="88" x2="267" y2="270" stroke="#21262d"/><line x1="522" y1="88" x2="522" y2="270" stroke="#21262d"/>
+  
+  <g transform="translate(40,88) scale(1.15)" fill="#e3b341" stroke="#e3b341"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z"/></g>
+  <text x="70" y="122" font-size="34" font-weight="600" fill="#e6edf3" letter-spacing="-1">14</text>
+  <text x="40" y="148" font-size="12" fill="#7d8590">Stars earned</text>
+  <g transform="translate(295,88) scale(1.15)" fill="#3fb950" stroke="#3fb950"><circle cx="8" cy="8" r="3.2" fill="none" stroke-width="1.8"/><path d="M0 8h4.8M11.2 8H16" stroke-width="1.8" fill="none"/></g>
+  <text x="325" y="122" font-size="34" font-weight="600" fill="#e6edf3" letter-spacing="-1">328</text>
+  <text x="295" y="148" font-size="12" fill="#7d8590">Commits in 2026</text>
+  <g transform="translate(550,88) scale(1.15)" fill="#58a6ff" stroke="#58a6ff"><path d="M1.5 13.5v-4M5.5 13.5v-7M9.5 13.5v-5M13.5 13.5v-9" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+  <text x="580" y="122" font-size="34" font-weight="600" fill="#e6edf3" letter-spacing="-1">1,029</text>
+  <text x="550" y="148" font-size="12" fill="#7d8590">Contributions · last 365 days</text>
+  <g transform="translate(40,184) scale(1.15)" fill="#bc8cff" stroke="#bc8cff"><path d="M3 1.5h9.5A1.5 1.5 0 0114 3v10.5a1.5 1.5 0 01-1.5 1.5H3z" fill="none" stroke-width="1.6"/><path d="M3 12.5h11" stroke-width="1.6" fill="none"/></g>
+  <text x="70" y="218" font-size="34" font-weight="600" fill="#e6edf3" letter-spacing="-1">11</text>
+  <text x="40" y="244" font-size="12" fill="#7d8590">Public repositories</text>
+  <g transform="translate(295,184) scale(1.15)" fill="#f778ba" stroke="#f778ba"><circle cx="5.5" cy="5.5" r="2.8"/><path d="M.8 14c.6-2.6 2.4-4 4.7-4s4.1 1.4 4.7 4z"/><circle cx="11.8" cy="6" r="2.3"/><path d="M12.4 10.2c1.7.3 2.9 1.6 3.3 3.8h-3.1c-.2-1.5-.7-2.8-1.6-3.7z"/></g>
+  <text x="325" y="218" font-size="34" font-weight="600" fill="#e6edf3" letter-spacing="-1">3</text>
+  <text x="295" y="244" font-size="12" fill="#7d8590">Repositories contributed to</text>
+  <g transform="translate(550,184) scale(1.15)" fill="#39c5cf" stroke="#39c5cf"><circle cx="4" cy="3.5" r="2" fill="none" stroke-width="1.7"/><circle cx="4" cy="12.5" r="2" fill="none" stroke-width="1.7"/><circle cx="12" cy="12.5" r="2" fill="none" stroke-width="1.7"/><path d="M4 5.5v5M12 10.5V7a2.5 2.5 0 00-2.5-2.5H6" fill="none" stroke-width="1.7"/></g>
+  <text x="580" y="218" font-size="34" font-weight="600" fill="#e6edf3" letter-spacing="-1">4</text>
+  <text x="550" y="244" font-size="12" fill="#7d8590">Pull requests</text>
+</svg>
