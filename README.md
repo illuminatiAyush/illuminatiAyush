@@ -79,11 +79,11 @@ I'm currently deepening my expertise in **Backend Engineering**, **Data Structur
 ## GitHub Insights
 
 <div align="center">
-  <img width="845" src="./assets/insights-mont-v4.svg" alt="GitHub Insights dashboard - snapshot of Ayush's GitHub stats" />
+  <img width="845" src="./assets/insights.svg" alt="GitHub Insights dashboard - live stats, auto-updated daily" />
   <br/>
   <img width="700" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=illuminatiAyush&theme=github_dark" alt="Contribution activity - live" />
   <br/>
-  <sub>dashboard snapshot as of 31 Oct 2026 &#183; activity card is live, updates daily</sub>
+  <sub>dashboard auto-updates daily from live GitHub data (GitHub Actions) &#183; activity card is live</sub>
 </div>
 
 ---
