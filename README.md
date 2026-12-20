@@ -79,7 +79,10 @@ I'm currently deepening my expertise in **Backend Engineering**, **Data Structur
 ## GitHub Insights
 
 <div align="center">
-  <img width="845" src="./assets/insights-card.svg" alt="GitHub Insights dashboard - live stats, auto-updated daily" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=illuminatiAyush&show_icons=true&theme=tokyonight&hide_border=true" alt="Ayush Singh's GitHub Stats" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=illuminatiAyush&layout=compact&theme=tokyonight&hide_border=true" alt="Most Used Languages" />
+  <br/>
+  <img src="https://streak-stats.demolab.com?user=illuminatiAyush&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
 </div>
 
 ---
