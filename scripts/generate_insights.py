@@ -107,28 +107,34 @@ LANG_COLORS = {"JavaScript": "#e3b341", "TypeScript": "#f0f6fc", "Python": "#8b9
                "C++": "#f0f6fc", "Shell": "#8b949e", "Dockerfile": "#484f58"}
 
 def render(s):
-    # Simple: just the numbers, GitHub dark theme. No cards, no extra UI.
+    # Simple numbers, GitHub dark theme, clean grid typography.
     cells = [
         (s["stars"], "Stars earned"),
         (s["commits"], f"Commits in {s['year']}"),
-        (s["contributions"], "Contributions, last 365 days"),
+        (s["contributions"], "Contributions · last 365 days"),
         (s["public_repos"], "Public repositories"),
         (s["contributed"], "Repositories contributed to"),
         (s["prs"], "Pull requests"),
     ]
+    W, pad = 845, 40
+    col_w = (W - pad * 2) / 3
     cell_svg = ""
     for i, (val, label) in enumerate(cells):
-        x = 48 + (i % 3) * 260
-        y = 92 + (i // 3) * 84
+        x = pad + (i % 3) * col_w
+        y = 118 + (i // 3) * 92
         cell_svg += f'''
-  <text x="{x}" y="{y}" font-size="34" font-weight="650" fill="#e6edf3" letter-spacing="-0.5">{val}</text>
-  <text x="{x}" y="{y+22}" font-size="11.5" fill="#7d8590">{label}</text>'''
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="845" height="240" viewBox="0 0 845 240" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <rect width="845" height="240" rx="6" fill="#0d1117"/>
-  <rect x="0.5" y="0.5" width="844" height="239" rx="6" fill="none" stroke="#30363d"/>
-  <text x="48" y="44" font-size="15" font-weight="600" fill="#e6edf3">GitHub Insights</text>
-  <text x="797" y="44" font-size="11.5" fill="#7d8590" text-anchor="end">@{USER} · updated {s["updated"]}</text>
-  <line x1="48" y1="60" x2="797" y2="60" stroke="#21262d"/>
+  <text x="{x:.0f}" y="{y}" font-size="36" font-weight="600" fill="#e6edf3" letter-spacing="-1">{val:,}</text>
+  <text x="{x:.0f}" y="{y+24}" font-size="12" fill="#7d8590">{label}</text>'''
+    dividers = "".join(
+        f'<line x1="{pad+i*col_w-28:.0f}" y1="84" x2="{pad+i*col_w-28:.0f}" y2="262" stroke="#21262d"/>'
+        for i in (1, 2))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="845" height="292" viewBox="0 0 845 292" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="845" height="292" rx="6" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="844" height="291" rx="6" fill="none" stroke="#30363d"/>
+  <text x="40" y="46" font-size="16" font-weight="600" fill="#e6edf3">GitHub Insights</text>
+  <text x="805" y="46" font-size="12" fill="#7d8590" text-anchor="end">@{USER} · updated {s["updated"]}</text>
+  <line x1="40" y1="64" x2="805" y2="64" stroke="#21262d"/>
+  {dividers}
   {cell_svg}
 </svg>
 '''
