@@ -98,7 +98,7 @@ def main():
                  updated=date.today().strftime("%d %b %Y"))
     print(json.dumps({k:v for k,v in stats.items() if k!="days"}, indent=1))
     svg = render(stats)
-    out = os.path.join(os.path.dirname(__file__), "..", "assets", "insights.svg")
+    out = os.path.join(os.path.dirname(__file__), "..", "assets", "insights-card.svg")
     with open(out, "w") as f: f.write(svg)
     print("wrote", os.path.normpath(out))
 
